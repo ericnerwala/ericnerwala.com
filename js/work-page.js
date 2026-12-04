@@ -48,6 +48,13 @@ const SECTIONS = [
       'Focus is the same green ring on every control. Hello styles is the list a style guide is supposed to be. The colors, both typefaces, the icons, and what a button does when you hover, press, or tab onto it. A button on Rehearse should feel like the same object as a button on the plan.',
     ],
   },
+  {
+    title: 'After the meeting',
+    paragraphs: [
+      'I also took the logistics of scheduling with the TA. Critique does not happen just because a week is busy. Someone has to find the hour and get the demo into the room. I did that.',
+      'After the last meeting I updated the demo. Not a new app. The same one. The timeline stays what you see first, and you can drag a block along it. Rehearsal is its own screen, with the slides beside the timer, and the recorder is no longer sitting on the plan. In class, critique is part of the process. The screen you bring back is the point.',
+    ],
+  },
 ];
 
 export function renderWork(root) {
@@ -60,7 +67,7 @@ export function renderWork(root) {
   article.append(
     el('p', 'work-kicker', 'CIS 4120 · with Advith Akula and Chuyue Wang'),
     title,
-    el('p', 'work-question', 'My part was the interface. Give it a personality, take things off the page, and make the buttons feel better to press.'),
+    el('p', 'work-question', 'My part was the interface, and the meetings around it. Personality, fewer things on the page, buttons that feel better to press. I scheduled the time with the TA, and after the last meeting I changed the demo.'),
   );
 
   const hero = el('figure', 'work-hero');
