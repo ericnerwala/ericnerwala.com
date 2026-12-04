@@ -1003,6 +1003,103 @@ body:has(#results:not([hidden])) .wordmark {
   50% { opacity: 1; transform: rotate(16deg) scale(1.06); }
 }
 
+.work {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: auto;
+  background: #fff;
+  color: #1c1c1c;
+  user-select: text;
+}
+
+.work-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 36px 0;
+  font: 400 17px/1 Georgia, "Iowan Old Style", Palatino, serif;
+}
+
+.work-nav button {
+  color: #8a8a8a;
+  font: inherit;
+}
+
+.work-nav button:hover {
+  color: #1c1c1c;
+}
+
+.work-case {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 28px 72px;
+}
+
+.work-kicker {
+  margin: 18px 0 0;
+  color: #8a8a8a;
+  font: 400 14px/1.4 var(--text);
+}
+
+.work-case h2 {
+  margin: 10px 0 0;
+  font: 400 52px/1.05 Georgia, "Iowan Old Style", Palatino, serif;
+}
+
+.work-question {
+  margin: 14px 0 28px;
+  color: #3a3a3a;
+  font: 400 20px/1.45 var(--text);
+}
+
+.work-hero {
+  margin: 0;
+}
+
+.work-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ece7df;
+  border-radius: 12px;
+}
+
+.work-case .work-body {
+  margin: 22px 0 0;
+  color: #333;
+  font: 400 17px/1.65 var(--text);
+}
+
+.work-case h3 {
+  margin: 40px 0 0;
+  font: 400 28px/1.2 Georgia, "Iowan Old Style", Palatino, serif;
+}
+
+.work-case h3 + .work-body {
+  margin-top: 12px;
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 36px 0 0;
+}
+
+.work-link {
+  border-bottom: 1px solid #1c1c1c;
+  color: #1c1c1c;
+  font: 400 15px/1.4 var(--text);
+  text-decoration: none;
+}
+
+.work-link:hover {
+  color: #555;
+}
+
 .plane {
   width: 26px;
   height: 26px;
@@ -1286,6 +1383,16 @@ body:has(#results:not([hidden])) .wordmark {
     top: 58px;
     right: 0;
     left: 0;
+  }
+
+  .work-nav,
+  .work-case {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .work-case h2 {
+    font-size: 36px;
   }
 
   .chips-scroll {

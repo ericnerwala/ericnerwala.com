@@ -151,43 +151,8 @@ const STORIES = [
     title: 'An errand done at walking pace',
     paragraphs: [
       'Ogawa Ito’s shelf, in practice: seasonal fruit, or an errand done at walking pace.',
-      'The pin is a walk in Philadelphia, a city I actually live the week in. Not a ritual I invented.',
-    ],
-  },
-  {
-    id: 'pool',
-    kicker: 'Movement',
-    title: 'Penn Club Swim, at the pool',
-    paragraphs: [
-      'Penn Club Swim, at the Pottruck pool. I taught beginners, which is mostly patience: the first length, before the counting starts, is the whole lesson.',
-      'I like it because my head works better when my body has already done something hard. The thinking is downstream of the practice.',
-    ],
-  },
-  {
-    id: 'tennis-practice',
-    kicker: 'Movement',
-    title: 'Tennis',
-    paragraphs: [
-      'Tennis, happily, whatever schedule the courts allow. An hour that ends at sunset is a good hour.',
-      'The pin is Penn Park. The practice is the point, not a league.',
-    ],
-  },
-  {
-    id: 'trail',
-    kicker: 'Movement',
-    title: 'Tuesday mornings, the Schuylkill',
-    paragraphs: [
-      'A run along the Schuylkill on Tuesday mornings. Easy pace, the kind where you can still talk.',
       'I love nature, plainly and without a program attached to it.',
-    ],
-  },
-  {
-    id: 'sauna-practice',
-    kicker: 'Movement',
-    title: 'The sauna, after',
-    paragraphs: [
-      'The sauna afterward is not a luxury. It is the period at the end of the sentence. The first two minutes are the part I came for.',
-      'Same building as the pool, at Pottruck. Not a spa.',
+      'The pin is a walk in Philadelphia, a city I actually live the week in. Not a ritual I invented.',
     ],
   },
   {
@@ -247,18 +212,16 @@ const PINS = [
   { id: 'jerusalem', label: 'Jerusalem', short: 'Jerusalem', at: [35.234, 31.778], zoom: 12, cats: ['curiosity'], story: 'culture' },
 
   { id: 'ocean', label: 'Swimming', short: 'Swimming', at: [-73.3, 39.0], zoom: 8, cats: ['interest'], story: 'ocean' },
-  { id: 'tennis', label: 'Tennis', short: 'Tennis', at: [-75.1865, 39.9497], zoom: 15, cats: ['interest', 'movement'], story: 'tennis', local: true },
+  { id: 'tennis', label: 'Tennis', short: 'Tennis', at: [-75.1865, 39.9497], zoom: 15, cats: ['interest'], story: 'tennis', local: true },
   { id: 'reading', label: 'Reading', short: 'Reading', at: [-75.1939, 39.9527], zoom: 16, cats: ['interest'], story: 'reading', local: true },
   { id: 'dumplings', label: 'Soup dumplings', short: 'Dumplings', at: [-75.1559, 39.9554], zoom: 15, cats: ['interest'], story: 'dumplings', local: true },
-  { id: 'sauna', label: 'Sauna', short: 'Sauna', at: [-75.1966, 39.9543], zoom: 16, cats: ['interest', 'movement'], story: 'sauna', local: true },
+  { id: 'sauna', label: 'Sauna', short: 'Sauna', at: [-75.1966, 39.9543], zoom: 16, cats: ['interest'], story: 'sauna', local: true },
   { id: 'walk', label: 'A walk', short: 'A walk', at: [-75.163, 39.951], zoom: 15, cats: ['interest'], story: 'walk', local: true },
 
   { id: 'shandong', label: 'Shandong', short: 'Shandong', at: [118.15, 36.35], zoom: 6, cats: ['route'], story: 'roots', routeStop: true },
   { id: 'oc', label: 'Orange County', short: 'Orange County', at: [-117.831, 33.684], zoom: 9, cats: ['route'], story: 'roots', routeStop: true, offset: [0, -18] },
   { id: 'pacific', label: 'The crossing', short: 'The crossing', at: [-169.9, 55.7], zoom: 4, cats: ['route'], story: 'crossing', routeStop: true },
 
-  { id: 'pool', label: 'Penn Club Swim', short: 'Swim', at: [-75.1971, 39.9539], zoom: 16, cats: ['movement'], story: 'pool', local: true },
-  { id: 'trail', label: 'Schuylkill', short: 'Schuylkill', at: [-75.1815, 39.9486], zoom: 14, cats: ['movement'], story: 'trail', local: true },
 ];
 
 const COUNTRIES = [
@@ -296,7 +259,7 @@ export const CAT_COLOR = {
   curiosity: '#1a73e8',
   interest: '#c43362',
   route: '#174ea6',
-  movement: '#188038',
+  projects: '#174ea6',
   travel: '#e8710a',
 };
 
@@ -327,12 +290,6 @@ export const CARDS = {
     card('webb', 'roots', 'The Webb Schools', 'High school, in Claremont.', 'Claremont, California'),
     card('penn', 'roots', 'University of Pennsylvania', 'The coast I am building.', 'Philadelphia'),
     card('pacific', 'crossing', 'They crossed an ocean', 'So the map could start somewhere else.', 'The Pacific'),
-  ],
-  movement: [
-    card('pool', 'pool', 'Penn Club Swim', 'At the pool. Beginners, and patience.', 'Pottruck, University of Pennsylvania'),
-    card('tennis', 'tennis-practice', 'Tennis', 'Happily, when the courts allow.', 'Penn Park'),
-    card('trail', 'trail', 'Tuesday, the Schuylkill', 'Easy pace. You can still talk.', 'Schuylkill River, Philadelphia'),
-    card('sauna', 'sauna-practice', 'The sauna, after', 'Not a luxury. The period at the end.', 'Pottruck, with the pool'),
   ],
   travel: [
     'Thailand', 'Malaysia', 'Singapore', 'Vietnam', 'Japan', 'Taiwan',

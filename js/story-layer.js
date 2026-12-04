@@ -1,4 +1,5 @@
-import { CARDS, CAT_COLOR, PINS, ROUTE, STORIES, storyById } from './stories.js?v=nav4';
+import { renderWork } from './work-page.js?v=nav8';
+import { CARDS, CAT_COLOR, PINS, ROUTE, STORIES, storyById } from './stories.js?v=nav8';
 import { bearing, routeCamera, routeLine, toMultiLine, wrapLng } from './route-geom.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -83,7 +84,9 @@ export function mountStories(map, { touch, home, toMapZoom }) {
   $('#story-close').addEventListener('click', closePanel);
   $('#story-back').addEventListener('click', openIndex);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePanel();
+    if (e.key !== 'Escape') return;
+    if (!$('#projects').hidden) dismiss({ fly: true });
+    else closePanel();
   });
 
   for (const chip of document.querySelectorAll('.chip[data-cat]')) {
@@ -159,7 +162,6 @@ export function mountStories(map, { touch, home, toMapZoom }) {
       if (low && pin.id === 'cambridge') nudge = [10, -28];
       if (low && pin.id === 'london') nudge = [-20, 16];
       if (low && pin.id === 'amsterdam') nudge = [26, 2];
-      if (active === 'movement' && pin.id === 'sauna') nudge = [18, -24];
       pin.marker.setOffset([nudge[0] - 11, nudge[1]]);
       const cat = (active && pin.cats.includes(active) && active) || pin.cats[0] || 'curiosity';
       pin.el.style.setProperty('--pin', CAT_COLOR[cat] || '#1a73e8');
@@ -290,22 +292,27 @@ export function mountStories(map, { touch, home, toMapZoom }) {
     });
   }
 
-  function setChip(id, { replay = false } = {}) {
+  function setChip(id, opts = {}) {
     // `load` fires once. Tile and glyph fetches later make isStyleLoaded() flap,
     // and a second `load` never comes, so don't defer on that.
     if (!routeReady) {
-      map.once('load', () => setChip(id, { replay }));
+      map.once('load', () => setChip(id, opts));
       return;
     }
-    if (active === id && !replay) {
+    if (active === id && !opts.replay) {
       dismiss({ fly: true });
       return;
     }
     active = id;
     paintChips();
     closePanel({ immediate: true });
+    setProjects(id === 'projects');
     renderResults();
     sync();
+    if (id === 'projects') {
+      clearLine();
+      return;
+    }
     if (id === 'route') {
       frameRoute();
       playRoute();
@@ -318,6 +325,7 @@ export function mountStories(map, { touch, home, toMapZoom }) {
   function dismiss({ fly = false, hold = false } = {}) {
     active = null;
     paintChips();
+    setProjects(false);
     renderResults();
     clearLine();
     closePanel({ immediate: true });
@@ -386,6 +394,10 @@ export function mountStories(map, { touch, home, toMapZoom }) {
         .toLowerCase();
       if (q.split(/\s+/).every((w) => hay.includes(w))) hits.push({ label: s.title, hint: s.kicker, run: () => openStory(s.id) });
     }
+    const workHay = 'narrative map cis 4120 contribution interface buttons personality speaking plan';
+    if (q.split(/\s+/).every((w) => workHay.includes(w))) {
+      hits.push({ label: 'Narrative Map', hint: 'CIS 4120', run: () => setChip('projects') });
+    }
     for (const pin of pins) {
       if (pin.cluster) continue;
       if (pin.label.toLowerCase().includes(q) && !hits.some((h) => h.label === pin.label)) {
@@ -434,6 +446,20 @@ export function mountStories(map, { touch, home, toMapZoom }) {
       padding: pad(),
       duration: reduce ? 0 : 900,
     });
+  }
+
+  function paintWork() {
+    const page = $('#projects');
+    renderWork(page, { onClose: () => dismiss({ fly: true }) });
+    page.scrollTop = 0;
+  }
+
+  function setProjects(open) {
+    const page = $('#projects');
+    if (!page) return;
+    page.hidden = !open;
+    document.body.classList.toggle('projects-open', open);
+    if (open) paintWork();
   }
 
   function renderResults() {

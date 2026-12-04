@@ -1,7 +1,7 @@
 import { HOME, PLACES, PARKS, YOU } from './places.js';
 import { buildStyle } from './map-style.js';
 import { installShields } from './shields.js';
-import { mountStories } from './story-layer.js?v=nav4';
+import { mountStories } from './story-layer.js?v=nav8';
 
 const $ = (sel) => document.querySelector(sel);
 
