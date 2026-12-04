@@ -1037,15 +1037,17 @@ body:has(#results:not([hidden])) .wordmark {
   color: #1c1c1c;
 }
 
+html:has(body.work-page),
 body.work-page {
   height: auto;
   min-height: 100%;
-  overflow: auto;
+  overflow: visible;
   background: #fff;
 }
 
 body.work-page .work {
   position: static;
+  inset: auto;
   overflow: visible;
 }
 
