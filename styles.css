@@ -429,6 +429,10 @@ a:focus-visible {
   display: none;
 }
 
+a.chip {
+  text-decoration: none;
+}
+
 .chip {
   display: flex;
   flex: none;
@@ -1023,13 +1027,26 @@ body:has(#results:not([hidden])) .wordmark {
   font: 400 17px/1 Georgia, "Iowan Old Style", Palatino, serif;
 }
 
-.work-nav button {
+.work-nav a {
   color: #8a8a8a;
   font: inherit;
+  text-decoration: none;
 }
 
-.work-nav button:hover {
+.work-nav a:hover {
   color: #1c1c1c;
+}
+
+body.work-page {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+  background: #fff;
+}
+
+body.work-page .work {
+  position: static;
+  overflow: visible;
 }
 
 .work-case {

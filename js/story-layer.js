@@ -1,5 +1,4 @@
-import { renderWork } from './work-page.js?v=nav8';
-import { CARDS, CAT_COLOR, PINS, ROUTE, STORIES, storyById } from './stories.js?v=nav8';
+import { CARDS, CAT_COLOR, PINS, ROUTE, STORIES, storyById } from './stories.js?v=nav9';
 import { bearing, routeCamera, routeLine, toMultiLine, wrapLng } from './route-geom.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -84,9 +83,7 @@ export function mountStories(map, { touch, home, toMapZoom }) {
   $('#story-close').addEventListener('click', closePanel);
   $('#story-back').addEventListener('click', openIndex);
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (!$('#projects').hidden) dismiss({ fly: true });
-    else closePanel();
+    if (e.key === 'Escape') closePanel();
   });
 
   for (const chip of document.querySelectorAll('.chip[data-cat]')) {
@@ -306,13 +303,8 @@ export function mountStories(map, { touch, home, toMapZoom }) {
     active = id;
     paintChips();
     closePanel({ immediate: true });
-    setProjects(id === 'projects');
     renderResults();
     sync();
-    if (id === 'projects') {
-      clearLine();
-      return;
-    }
     if (id === 'route') {
       frameRoute();
       playRoute();
@@ -325,7 +317,6 @@ export function mountStories(map, { touch, home, toMapZoom }) {
   function dismiss({ fly = false, hold = false } = {}) {
     active = null;
     paintChips();
-    setProjects(false);
     renderResults();
     clearLine();
     closePanel({ immediate: true });
@@ -396,7 +387,7 @@ export function mountStories(map, { touch, home, toMapZoom }) {
     }
     const workHay = 'narrative map cis 4120 contribution interface buttons personality speaking plan';
     if (q.split(/\s+/).every((w) => workHay.includes(w))) {
-      hits.push({ label: 'Narrative Map', hint: 'CIS 4120', run: () => setChip('projects') });
+      hits.push({ label: 'Narrative Map', hint: 'CIS 4120', run: () => { location.href = '/narrative-map'; } });
     }
     for (const pin of pins) {
       if (pin.cluster) continue;
@@ -446,20 +437,6 @@ export function mountStories(map, { touch, home, toMapZoom }) {
       padding: pad(),
       duration: reduce ? 0 : 900,
     });
-  }
-
-  function paintWork() {
-    const page = $('#projects');
-    renderWork(page, { onClose: () => dismiss({ fly: true }) });
-    page.scrollTop = 0;
-  }
-
-  function setProjects(open) {
-    const page = $('#projects');
-    if (!page) return;
-    page.hidden = !open;
-    document.body.classList.toggle('projects-open', open);
-    if (open) paintWork();
   }
 
   function renderResults() {

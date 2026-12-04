@@ -5,13 +5,13 @@ function el(tag, className, text) {
   return node;
 }
 
-function nav(onClose) {
+function nav() {
   const bar = el('div', 'work-nav');
-  bar.append(el('span', '', 'Eric Bi'));
-  const back = el('button', '', 'Map');
-  back.type = 'button';
-  back.addEventListener('click', onClose);
-  bar.append(back);
+  const home = el('a', '', 'Eric Bi');
+  home.href = '/';
+  const back = el('a', '', 'Map');
+  back.href = '/';
+  bar.append(home, back);
   return bar;
 }
 
@@ -50,9 +50,9 @@ const SECTIONS = [
   },
 ];
 
-export function renderWork(root, { onClose }) {
+export function renderWork(root) {
   root.replaceChildren();
-  root.append(nav(onClose));
+  root.append(nav());
 
   const article = el('article', 'work-case');
   const title = el('h2', '', 'Narrative Map');
@@ -65,7 +65,7 @@ export function renderWork(root, { onClose }) {
 
   const hero = el('figure', 'work-hero');
   const img = el('img');
-  img.src = './assets/projects/narrative-map.jpg';
+  img.src = '/assets/projects/narrative-map.jpg';
   img.alt = 'Speaking plan in Narrative Map. Three speakers on a timeline, twelve minutes planned against a ten-minute limit.';
   hero.append(img);
   article.append(hero);

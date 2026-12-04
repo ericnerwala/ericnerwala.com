@@ -14,7 +14,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="./styles.css?v=nav8" />
+    <link rel="stylesheet" href="./styles.css?v=nav9" />
   </head>
   <body>
     <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -127,7 +127,7 @@
         <button class="chip" type="button" data-cat="curiosity" aria-pressed="false"><svg class="icon"><use href="#i-spark" /></svg>Curiosity</button>
         <button class="chip" type="button" data-cat="interest" aria-pressed="false"><svg class="icon"><use href="#i-bookmark" /></svg>Interest</button>
         <button class="chip" type="button" data-cat="route" aria-pressed="false"><svg class="icon"><use href="#i-directions" /></svg>Route</button>
-        <button class="chip" type="button" data-cat="projects" aria-pressed="false"><svg class="icon"><use href="#i-projects" /></svg>Projects</button>
+        <a class="chip" href="/narrative-map"><svg class="icon"><use href="#i-projects" /></svg>Projects</a>
         <button class="chip" type="button" data-cat="travel" aria-pressed="false"><svg class="icon"><use href="#i-travel" /></svg>Travel</button>
       </div>
       <button class="chips-arrow chips-next" type="button" aria-label="Next">
@@ -179,8 +179,6 @@
 
     <div id="results" class="results" hidden></div>
 
-    <section id="projects" class="work" hidden aria-labelledby="work-title"></section>
-
     <aside id="story" class="story" hidden role="dialog" aria-modal="true" aria-labelledby="story-title">
       <div class="story-bar">
         <button id="story-back" type="button" hidden aria-label="All places">
@@ -206,6 +204,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-    <script type="module" src="./js/app.js?v=nav8"></script>
+    <script type="module" src="./js/app.js?v=nav9"></script>
   </body>
 </html>
